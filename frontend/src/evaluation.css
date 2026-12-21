@@ -1,0 +1,12 @@
+.candidate-editor > p {
+  margin: 0 0 14px;
+  font-size: 11px;
+}
+.candidate-editor .sql-input {
+  min-height: 160px;
+  font-size: 11px;
+}
+.report-label {
+  margin: 4px 0 15px;
+  font-size: 10px;
+}

@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tracequery"
+version = "0.1.0"
+description = "Evidence-first business analytics with guarded SQL and counterexample evaluations"
+requires-python = ">=3.11"
+license = "MIT"
+readme = "README.md"
+authors = [{name = "Hasnain Khan"}]
+dependencies = ["fastapi==0.141.1", "uvicorn==0.52.4", "httpx==0.28.1", "sqlglot==30.41.0"]
+
+[project.optional-dependencies]
+dev = ["pytest==9.1.1", "pytest-cov==7.1.0", "ruff==0.17.8"]
+browser = ["playwright==1.62.0"]
+
+[project.scripts]
+tracequery = "tracequery.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
