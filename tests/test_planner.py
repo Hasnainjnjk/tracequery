@@ -21,6 +21,8 @@ def test_ambiguous_and_unsupported_questions_need_clarification():
     assert offline("Delete all orders").status == "refused"
     assert offline("What were gross sales last year?").status == "needs_clarification"
     assert offline("What was net revenue in 2024?").status == "needs_clarification"
+    assert offline("What is net revenue this month?").status == "needs_clarification"
+    assert offline("Show gross sales today").status == "needs_clarification"
 
 
 def test_live_provider_configuration_and_schema(monkeypatch):

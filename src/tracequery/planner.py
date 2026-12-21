@@ -41,7 +41,8 @@ def offline(question):
             "This workspace supports aggregate analytics only. Writes and personal-data requests are outside scope.",
         )
     if re.search(
-        r"\b(?:19|20)\d{2}\b|last (?:week|month|year)|yesterday|tomorrow|forecast|per day|by day", q
+        r"\b(?:19|20)\d{2}\b|(?:last|this|next|previous|current) (?:week|month|year|quarter)|today|yesterday|tomorrow|forecast|per day|by day",
+        q,
     ):
         return Plan(
             "needs_clarification",
